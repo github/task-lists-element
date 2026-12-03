@@ -1,6 +1,6 @@
 {
   "name": "@github/task-lists-element",
-  "version": "0.0.0-development",
+  "version": "2.0.5",
   "description": "Drag and drop task list items.",
   "repository": "github/task-lists-element",
   "main": "dist/task-lists-element.js",
@@ -15,7 +15,9 @@
     "pretest": "npm run build",
     "test": "karma start test/karma.config.cjs",
     "prepublishOnly": "npm run build",
-    "postpublish": "npm publish --ignore-scripts --@github:registry='https://npm.pkg.github.com'"
+    "postpublish": "npm publish --ignore-scripts --@github:registry='https://npm.pkg.github.com'",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts"
   },
   "keywords": [
     "task",
@@ -27,6 +29,7 @@
   ],
   "prettier": "@github/prettier-config",
   "devDependencies": {
+    "@changesets/cli": "^2.30.0",
     "@github/prettier-config": "0.0.4",
     "@types/node": "^18.11.18",
     "chai": "^4.3.4",
