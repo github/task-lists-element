@@ -12,6 +12,32 @@ describe('task-lists element', function () {
     })
   })
 
+  it('enables dragging the original item when a second task is added', async function () {
+    const list = document.createElement('task-lists')
+    list.sortable = true
+    const tasks = document.createElement('ul')
+    tasks.className = 'contains-task-list'
+    const first = document.createElement('li')
+    first.className = 'task-list-item'
+    tasks.append(first)
+    list.append(tasks)
+    document.body.append(list)
+
+    try {
+      assert.isNull(first.querySelector('.handle'))
+      tasks.append(first.cloneNode())
+      await Promise.resolve()
+
+      for (const item of tasks.children) {
+        assert.lengthOf(item.querySelectorAll('.handle'), 1)
+        item.querySelector('.handle').dispatchEvent(new MouseEvent('mouseenter'))
+        assert.isTrue(item.draggable)
+      }
+    } finally {
+      list.remove()
+    }
+  })
+
   describe('selecting checkboxes', function () {
     beforeEach(function () {
       const container = document.createElement('div')

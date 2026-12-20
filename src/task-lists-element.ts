@@ -99,7 +99,6 @@ const initialized = new WeakMap()
 // Only top-level lists are draggable, and nested lists drag with their parent item.
 function initItem(el: HTMLElement) {
   if (initialized.get(el)) return
-  initialized.set(el, true)
 
   const currentTaskList = el.closest('task-lists')
   if (!(currentTaskList instanceof TaskListsElement)) return
@@ -107,6 +106,7 @@ function initItem(el: HTMLElement) {
   // Single item task lists are not draggable.
   if (currentTaskList.querySelectorAll('.task-list-item').length <= 1) return
 
+  initialized.set(el, true)
   const fragment = handleTemplate.content.cloneNode(true)
   const handle = (fragment as DocumentFragment).querySelector<HTMLElement>('.handle')
   el.prepend(fragment)
